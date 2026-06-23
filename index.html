@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adega do Marley</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f4;color:#222}
+header{background:#0b7a33;color:#fff;padding:18px;position:sticky;top:0}
+.hero{background:linear-gradient(rgba(0,80,30,.8),rgba(0,80,30,.8));color:#fff;padding:60px 20px;text-align:center}
+.btn{background:#19c15f;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:20px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card button{background:#0b7a33;color:#fff;border:0;padding:10px;border-radius:8px;width:100%}
+#cart{position:fixed;right:20px;bottom:20px;background:#0b7a33;color:#fff;padding:14px;border-radius:30px}
+section{padding:20px}
+input,select{padding:10px;width:100%;max-width:350px}
+</style>
+</head>
+<body>
+<header><h2>Adega do Marley</h2></header>
+<div class="hero">
+<h1>Catálogo Digital</h1>
+<p>Mauá • Entrega rápida • WhatsApp</p>
+<a class="btn" href="https://wa.me/5511971046098">Pedir Agora</a>
+</div>
+<section>
+<input id="search" placeholder="Pesquisar produto..." onkeyup="filterProducts()">
+<select id="filter" onchange="filterProducts()">
+<option value="">Todas categorias</option>
+<option value="Cerveja">Cervejas</option>
+<option value="Destilado">Destilados</option>
+<option value="Energético">Energéticos</option>
+</select>
+</section>
+<div class="grid" id="products"></div>
+<div id="cart">Carrinho: <span id="count">0</span></div>
+<script>
+const items=[
+{name:"Heineken 600ml",cat:"Cerveja",price:14.99,desc:"Puro malte."},
+{name:"Corona",cat:"Cerveja",price:11.99,desc:"Long neck."},
+{name:"Red Bull",cat:"Energético",price:12.99,desc:"250ml."},
+{name:"Monster",cat:"Energético",price:11.99,desc:"473ml."},
+{name:"Jack Daniels",cat:"Destilado",price:129.99,desc:"Whisky."},
+{name:"Smirnoff",cat:"Destilado",price:34.99,desc:"Vodka."}
+];
+let cart=[];
+function render(arr){
+document.getElementById('products').innerHTML=arr.map(p=>`
+<div class="card">
+<h3>${p.name}</h3>
+<p>${p.cat}</p>
+<p>R$ ${p.price.toFixed(2)}</p>
+<p>${p.desc}</p>
+<button onclick="add('${p.name}',${p.price})">Adicionar</button>
+</div>`).join('');
+}
+function add(n,p){cart.push({n,p});document.getElementById('count').innerText=cart.length;}
+function filterProducts(){
+const s=document.getElementById('search').value.toLowerCase();
+const f=document.getElementById('filter').value;
+render(items.filter(i=>(!f||i.cat===f)&&i.name.toLowerCase().includes(s)));
+}
+render(items);
+</script>
+<section>
+<h3>Contato</h3>
+<p>Av. Brig. Faria Lima, 32 - Zaira - Mauá/SP</p>
+<p>Funcionamento: 10h às 23h</p>
+<p>WhatsApp: (11) 97104-6098</p>
+</section>
+</body>
+</html>
